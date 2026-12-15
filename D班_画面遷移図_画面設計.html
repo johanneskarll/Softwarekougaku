@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D班｜グループ活動支援システム 画面遷移図・画面設計</title>
+<style>
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#1d2939;--muted:#667085;--line:#d9e0ea;--blue:#2457d6;--navy:#17243b;--pale:#edf3ff;--green:#e8f5ed;--orange:#fff1df;--red:#d92d20;--shadow:0 5px 20px #15294b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+main{max-width:1320px;margin:auto;padding:34px 24px 70px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}h2{font-size:22px;margin:42px 0 8px}h3{font-size:17px;margin:0 0 12px}.lead{color:var(--muted);margin:0 0 18px}.small{font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0}.legend span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700}.sw{width:15px;height:15px;border:1px solid #cbd5e1;border-radius:4px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);overflow:auto}
+.flow{width:100%;min-width:1000px;height:auto;display:block}.flow text{font-family:"Noto Sans JP",sans-serif;fill:var(--ink)}.flow .node{stroke:#8a98ab;stroke-width:1.5}.flow .edge{fill:none;stroke:#667085;stroke-width:2;marker-end:url(#arr)}.flow .edgeLabel{font-size:13px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.section-note{background:#f8faff;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:14px 0;color:#344054}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.screen{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.screen-head{padding:12px 16px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.screen-head b{font-size:16px}.tag{font-size:11px;padding:3px 9px;border-radius:20px;background:#e9efff;color:#244bb3;font-weight:700;white-space:nowrap}
+.mock{padding:17px;min-height:250px}.mock-login{max-width:430px;margin:0 auto;border:1px solid var(--line);border-radius:12px;padding:22px;background:white}
+.brand{font-weight:800;color:var(--blue);font-size:14px}.mock-title{text-align:center;font-size:19px;font-weight:800;margin:8px 0 4px}
+.field{margin:10px 0}.field label{display:block;font-size:12px;color:#475467;font-weight:700;margin-bottom:4px}.input{border:1px solid #cfd7e3;border-radius:8px;padding:9px 11px;background:white;color:#667085;font-size:13px}
+.btn{display:inline-block;background:var(--blue);color:white;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:700;text-align:center}.btn.light{background:#edf2ff;color:#244bb3}.btn.red{background:#d92d20}.btn.gray{background:#eef1f5;color:#475467}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff}.box.tint{background:#f7f9fc}.listitem{padding:9px 10px;border-bottom:1px solid #edf0f4;font-size:12px;display:flex;justify-content:space-between;gap:8px}.pill{font-size:10px;padding:2px 7px;border-radius:12px;background:#e9f6ee;color:#237447;font-weight:700}.pill.warn{background:#fff3db;color:#956400}.nav{display:flex;gap:6px;flex-wrap:wrap;background:#eef1f6;border-radius:9px;padding:5px;margin-bottom:12px}.nav span{font-size:11px;padding:6px 9px;border-radius:7px;color:#526078}.nav .active{background:white;color:#1d2939;font-weight:800;box-shadow:0 1px 4px #0001}
+.roomhead{background:var(--navy);color:white;border-radius:10px;padding:13px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center}.roomhead small{color:#c7d2e2}.roomgrid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;margin-top:12px}.stage{background:#1d2e4c;color:white;border-radius:10px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}.avatars{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}.avatar{width:34px;height:34px;border-radius:50%;background:#dce7ff;color:#2349a5;display:grid;place-items:center;font-weight:800;font-size:12px}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#f8f9fc;border:1px solid #edf0f4;border-radius:9px;padding:11px;text-align:center}.stat strong{display:block;font-size:21px}.stat small{font-size:10px;color:var(--muted)}
+.bar{height:9px;background:#e9edf4;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#3970e8;border-radius:10px}
+.rating{display:flex;justify-content:space-between;gap:8px;padding:9px;border-bottom:1px solid #edf0f4;font-size:12px}.stars{color:#e6a500;letter-spacing:2px}
+.transition{display:grid;grid-template-columns:1fr 130px 1fr;gap:14px;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin:15px 0;box-shadow:var(--shadow)}
+.transition .arrow{text-align:center;color:var(--red);font-weight:800}.transition .arrow b{display:block;background:#fff0ef;border:1px solid #f4b6b2;border-radius:7px;padding:6px;font-size:12px}.transition .arrow strong{font-size:28px;display:block}
+ul{margin:8px 0;padding-left:20px}.note{font-size:12px;color:var(--muted)}
+@media(max-width:850px){main{padding:24px 12px}.cards{grid-template-columns:1fr}.transition{grid-template-columns:1fr}.transition .arrow strong{transform:rotate(90deg)}.roomgrid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:white}.panel,.screen,.transition{box-shadow:none;break-inside:avoid}main{max-width:none;padding:10mm}h2{break-after:avoid}.cards{gap:10px}.screen{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<h1>D班 グループ活動支援システム</h1>
+<p class="lead">画面遷移図・画面設計（招待リンク参加／個人別録音／資料共有／活動ログ／相互評価・先生への報告）</p>
+<div class="legend">
+<span><i class="sw" style="background:#fff1cf"></i>共通・ログイン</span>
+<span><i class="sw" style="background:#e6f4eb"></i>先生（管理者）</span>
+<span><i class="sw" style="background:#eaf0ff"></i>学生</span>
+</div>
+<div class="section-note"><b>システムの目的：</b>オンラインのグループ活動で、各メンバーが自分のPCからミーティングに参加し、個人別の音声・追加資料・発言メモ・活動履歴を残す。終了後は相互評価と先生への報告を行い、グループ活動の過程を evidence（証拠・記録）として確認できるようにする。</div>
+<h2>1. 全体の画面遷移図</h2>
+<p class="lead">ログイン後、学生と先生で利用する画面が分かれます。学生は授業・クラスを選んでミーティングに参加し、先生は担当クラスと活動記録を確認します。</p>
+<div class="panel">
+<svg class="flow" viewBox="0 0 1240 850" role="img" aria-label="D班システム画面遷移図">
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#667085"/></marker></defs>
+<rect class="node" x="485" y="25" width="270" height="82" rx="12" fill="#fff1cf"/><text x="620" y="57" text-anchor="middle" font-size="19" font-weight="800">① ログイン画面</text><text x="620" y="82" text-anchor="middle" font-size="12">学生ID・パスワード</text>
+<path class="edge" d="M620 107V150H300V190"/><path class="edge" d="M620 107V150H940V190"/>
+<text class="edgeLabel" x="390" y="143">学生としてログイン</text><text class="edgeLabel" x="820" y="143">先生としてログイン</text>
+<rect class="node" x="140" y="190" width="320" height="92" rx="12" fill="#eaf0ff"/><text x="300" y="225" text-anchor="middle" font-size="18" font-weight="800">② 学年・科目選択</text><text x="300" y="251" text-anchor="middle" font-size="12">学年を選択 → 科目リストから選択</text>
+<rect class="node" x="780" y="190" width="320" height="92" rx="12" fill="#e6f4eb"/><text x="940" y="225" text-anchor="middle" font-size="18" font-weight="800">⑧ 担当クラス一覧</text><text x="940" y="251" text-anchor="middle" font-size="12">担当科目・クラスを選択</text>
+<path class="edge" d="M300 282V330"/><path class="edge" d="M940 282V330"/>
+<rect class="node" x="140" y="330" width="320" height="82" rx="12" fill="#eaf0ff"/><text x="300" y="363" text-anchor="middle" font-size="18" font-weight="800">③ クラス・グループ一覧</text><text x="300" y="387" text-anchor="middle" font-size="12">自分のクラス／参加する班を選ぶ</text>
+<rect class="node" x="780" y="330" width="320" height="82" rx="12" fill="#e6f4eb"/><text x="940" y="363" text-anchor="middle" font-size="18" font-weight="800">⑨ クラス活動管理</text><text x="940" y="387" text-anchor="middle" font-size="12">参加状況・活動ログ・提出物を確認</text>
+<path class="edge" d="M300 412V460"/><path class="edge" d="M940 412V460"/>
+<rect class="node" x="140" y="460" width="320" height="86" rx="12" fill="#eaf0ff"/><text x="300" y="494" text-anchor="middle" font-size="18" font-weight="800">④ 招待リンク／ルーム参加</text><text x="300" y="520" text-anchor="middle" font-size="12">ルームコード・氏名・学生番号</text>
+<rect class="node" x="780" y="460" width="320" height="86" rx="12" fill="#e6f4eb"/><text x="940" y="494" text-anchor="middle" font-size="18" font-weight="800">⑩ 活動記録・報告確認</text><text x="940" y="520" text-anchor="middle" font-size="12">ログ確認／先生への報告閲覧</text>
+<path class="edge" d="M300 546V590"/>
+<rect class="node" x="100" y="590" width="400" height="112" rx="12" fill="#eaf0ff"/><text x="300" y="626" text-anchor="middle" font-size="19" font-weight="800">⑤ ミーティングルーム</text><text x="300" y="653" text-anchor="middle" font-size="12">個人別音声録音・ファイル共有・発言メモ</text><text x="300" y="677" text-anchor="middle" font-size="12">参加メンバー・録音状態</text>
+<path class="edge" d="M500 645H590V590"/><path class="edge" d="M500 645H590V730"/>
+<rect class="node" x="590" y="535" width="300" height="92" rx="12" fill="#eaf0ff"/><text x="740" y="570" text-anchor="middle" font-size="18" font-weight="800">⑥ 活動ログ</text><text x="740" y="596" text-anchor="middle" font-size="12">タブ移動・非表示時間・追加ファイル・メモ</text>
+<rect class="node" x="590" y="690" width="300" height="92" rx="12" fill="#eaf0ff"/><text x="740" y="725" text-anchor="middle" font-size="18" font-weight="800">⑦ 相互評価・先生への報告</text><text x="740" y="751" text-anchor="middle" font-size="12">貢献度・コメント・報告内容</text>
+<path class="edge" d="M890 580H940V546"/><path class="edge" d="M890 736H940V546"/>
+<path class="edge" d="M300 702V810H500V810"/><text class="edgeLabel" x="405" y="800">ミーティング終了</text>
+<rect class="node" x="500" y="790" width="390" height="48" rx="10" fill="#fff1cf"/><text x="695" y="820" text-anchor="middle" font-size="15" font-weight="800">活動結果を保存・確認</text>
+</svg>
+</div>
+
+<h2>2. 画面設計（ワイヤーフレーム）</h2>
+<p class="lead">各画面に表示する主な情報と操作を示します。実際のデザインは、提出済みのD班画面案とHTML試作版の機能をもとに整理しています。</p>
+<div class="cards">
+<section class="screen"><div class="screen-head"><b>① ログイン画面</b><span class="tag">共通</span></div><div class="mock"><div class="mock-login"><div class="brand">GROUP ACTIVITY SYSTEM</div><div class="mock-title">ログイン</div><p class="small" style="text-align:center">グループ活動支援システム</p><div class="field"><label>学生ID／先生ID</label><div class="input">例：s123456</div></div><div class="field"><label>パスワード</label><div class="input">••••••••</div></div><div class="btn" style="display:block;margin-top:15px">ログイン</div><p class="small" style="text-align:center">アカウント情報を入力してください。</p></div></div></section>
+<section class="screen"><div class="screen-head"><b>② 学年・科目選択</b><span class="tag">学生</span></div><div class="mock"><h3>授業を選択</h3><div class="field"><label>学年</label><div class="input">▼ 4年</div></div><div class="field"><label>科目リスト</label><div class="box"><div class="listitem">情報メディア <span class="pill">選択可能</span></div><div class="listitem">ソフトウェア工学</div><div class="listitem">電子回路</div></div></div><div class="row space"><span class="small">選択した科目のクラスへ進みます。</span><span class="btn">次へ</span></div></div></section>
+<section class="screen"><div class="screen-head"><b>③ クラス・グループ一覧</b><span class="tag">学生</span></div><div class="mock"><div class="row space"><h3>クラス一覧</h3><span class="small">情報メディア</span></div><div class="box"><div class="listitem"><span><b>4年 電子情報</b><br><span class="small">担当：先生</span></span><span class="btn">開く</span></div><div class="listitem"><span><b>D班</b><br><span class="small">グループ活動ルーム</span></span><span class="btn">参加</span></div></div><p class="note">クラス・班を選択すると、参加画面へ進みます。</p></div></section>
+<section class="screen"><div class="screen-head"><b>④ 招待リンク／ルーム参加</b><span class="tag">学生</span></div><div class="mock"><div class="box"><div class="brand">INVITATION</div><h3 style="margin-top:4px">ミーティングに参加</h3><div class="field"><label>ルームコード</label><div class="input">D-2026-01</div></div><div class="field"><label>氏名・学生番号</label><div class="input">例：34 カール</div></div><div class="row"><span class="btn">ルームに参加</span><span class="btn light">招待リンクをコピー</span></div><p class="note">参加前に、録音についてメンバー全員の同意を確認します。</p></div></div></section>
+<section class="screen"><div class="screen-head"><b>⑤ ミーティングルーム</b><span class="tag">学生</span></div><div class="mock"><div class="roomhead"><div><b>D班 ミーティングルーム</b><br><small>情報メディア・グループディスカッション</small></div><span class="pill" style="background:#fee4e2;color:#b42318">録音中</span></div><div class="roomgrid"><div><div class="stage"><b>個人別音声録音ルーム</b><small>自分のPCのマイクで録音</small><div class="avatars"><span class="avatar">山</span><span class="avatar">中</span><span class="avatar">三</span><span class="avatar">カ</span></div><div class="row" style="margin-top:10px"><span class="btn gray">マイク</span><span class="btn red">録音停止</span></div></div><div class="box" style="margin-top:10px"><b>資料共有</b><div class="listitem">企画書.pdf <span>↓</span></div><div class="row" style="margin-top:8px"><span class="btn light">＋ ファイルを追加</span></div><div class="field"><label>自分の発言メモ</label><div class="input">話した内容・担当作業を入力</div></div><span class="btn">メモを記録</span></div></div><aside class="box tint"><b>参加メンバー</b><div class="listitem">山田 <span class="pill">参加中</span></div><div class="listitem">中川 <span class="pill">参加中</span></div><div class="listitem">三崎 <span class="pill">参加中</span></div><div class="listitem">カール <span class="pill">あなた</span></div><p class="note">録音・ファイル・活動ログの状態を表示</p></aside></div></div></section>
+<section class="screen"><div class="screen-head"><b>⑥ 活動ログ</b><span class="tag">学生・先生</span></div><div class="mock"><div class="row space"><h3>活動ログ・タブ移動の記録</h3><span class="btn light">CSV出力</span></div><div class="statgrid"><div class="stat"><strong>2回</strong><small>タブ移動回数</small></div><div class="stat"><strong>03:20</strong><small>非表示合計時間</small></div><div class="stat"><strong>4件</strong><small>追加ファイル</small></div><div class="stat"><strong>3件</strong><small>活動メモ</small></div></div><div class="box" style="margin-top:12px"><div class="listitem">10:00　ミーティングに参加 <span class="pill">記録済み</span></div><div class="listitem">10:15　ファイルを追加 <span class="pill">記録済み</span></div><div class="listitem">10:32　ページが非表示になりました <span class="pill warn">要確認</span></div><div class="listitem">10:35　ページに戻りました <span class="pill">記録済み</span></div></div><p class="note">タブ移動は「要確認」として記録し、自動的に不正・さぼりとは判断しません。</p></div></section>
+<section class="screen"><div class="screen-head"><b>⑦ 相互評価・先生への報告</b><span class="tag">学生</span></div><div class="mock"><div class="grid2"><div class="box"><h3>メンバー相互評価</h3><div class="field"><label>評価するメンバー</label><div class="input">▼ メンバーを選択</div></div><div class="field"><label>貢献度（1〜5）</label><div class="input">★★★★★</div></div><div class="field"><label>コメント・具体的な根拠</label><div class="input" style="height:56px">担当した作業や協力内容</div></div><span class="btn">評価を記録</span></div><div class="box"><h3>先生への報告</h3><div class="field"><label>報告の種類</label><div class="input">▼ 作業分担の相談</div></div><div class="field"><label>報告内容</label><div class="input" style="height:76px">事実・日時・相談したい内容</div></div><span class="btn">報告を記録</span><p class="note">試作版では送信待ちとして保存</p></div></div></div></section>
+<section class="screen"><div class="screen-head"><b>⑧ 担当クラス一覧</b><span class="tag" style="background:#e8f5ed;color:#237447">先生</span></div><div class="mock"><h3>担当するクラス</h3><div class="box"><div class="listitem"><span><b>情報メディア</b><br><span class="small">4年 電子情報</span></span><span class="btn">クラスを開く</span></div><div class="listitem"><span><b>ソフトウェア工学</b><br><span class="small">4年 電子情報</span></span><span class="btn">クラスを開く</span></div></div><p class="note">担当科目・学年・クラスを選択します。</p></div></section>
+<section class="screen"><div class="screen-head"><b>⑨ クラス活動管理</b><span class="tag" style="background:#e8f5ed;color:#237447">先生</span></div><div class="mock"><div class="row space"><h3>クラス活動状況</h3><span class="btn light">期間を選択</span></div><div class="statgrid"><div class="stat"><strong>24</strong><small>参加学生</small></div><div class="stat"><strong>6</strong><small>グループ</small></div><div class="stat"><strong>18</strong><small>提出ファイル</small></div><div class="stat"><strong>12</strong><small>要確認ログ</small></div></div><div class="box" style="margin-top:12px"><div class="listitem">D班 <span class="pill">活動記録あり</span></div><div class="bar"><i style="width:78%"></i></div><div class="listitem">A班 <span class="pill">活動記録あり</span></div><div class="bar"><i style="width:60%"></i></div><div class="listitem">B班 <span class="pill">活動記録あり</span></div><div class="bar"><i style="width:88%"></i></div></div></div></section>
+<section class="screen"><div class="screen-head"><b>⑩ 活動記録・報告確認</b><span class="tag" style="background:#e8f5ed;color:#237447">先生</span></div><div class="mock"><h3>D班 活動詳細</h3><div class="nav"><span class="active">活動ログ</span><span>ファイル</span><span>相互評価</span><span>報告</span></div><div class="box"><div class="listitem">録音開始・停止履歴 <span class="pill">確認</span></div><div class="listitem">追加ファイル・発言メモ <span class="pill">確認</span></div><div class="listitem">タブ移動・非表示時間 <span class="pill warn">要確認</span></div><div class="listitem">相互評価・先生への報告 <span class="pill">確認</span></div></div><p class="note">先生は記録を参考情報として確認し、必要に応じて学生に事情を確認します。</p></div></section>
+</div>
+
+<h2>3. 主な操作による画面遷移</h2>
+<div class="transition"><div><b>ログイン画面</b><p class="small">学生ID・パスワードを入力</p><div class="box">ログインボタン</div></div><div class="arrow"><b>「ログイン」</b><strong>→</strong></div><div><b>学年・科目選択／担当クラス一覧</b><p class="small">学生・先生の権限に応じた画面へ進む</p><div class="box">学年・科目または担当クラスを選択</div></div></div>
+<div class="transition"><div><b>クラス・グループ一覧</b><p class="small">参加するクラス・班を選ぶ</p><div class="box">「参加」ボタン</div></div><div class="arrow"><b>「参加」</b><strong>→</strong></div><div><b>招待リンク／ルーム参加</b><p class="small">ルームコード・氏名・学生番号を確認</p><div class="box">「ルームに参加」ボタン</div></div></div>
+<div class="transition"><div><b>ミーティングルーム</b><p class="small">録音、資料追加、発言メモを操作</p><div class="box">「活動ログ」「相互評価」タブ</div></div><div class="arrow"><b>タブを選択</b><strong>→</strong></div><div><b>活動ログ／相互評価・先生への報告</b><p class="small">履歴を確認し、必要な記録を入力・出力</p><div class="box">CSV出力・評価記録・報告記録</div></div></div>
+<div class="transition"><div><b>先生：担当クラス一覧</b><p class="small">確認する科目・クラスを選択</p><div class="box">「クラスを開く」</div></div><div class="arrow"><b>「開く」</b><strong>→</strong></div><div><b>クラス活動管理・活動記録確認</b><p class="small">参加状況、ファイル、活動ログ、報告を確認</p><div class="box">グループ別の活動詳細</div></div></div>
+
+<h2>4. 画面設計上の補足・注意点</h2>
+<div class="panel">
+<ul>
+<li><b>個人別録音：</b>各学生が自分のPCのマイクで自分の音声を録音し、録音開始・停止の履歴を残す。</li>
+<li><b>資料共有：</b>ミーティング中にPDF、スライド、画像、コード、議事録などを追加し、ファイル名・追加者・時刻を活動ログに記録する。</li>
+<li><b>活動ログ：</b>参加、録音、ファイル追加、発言メモ、タブ移動、画面復帰などを時系列で表示する。タブ移動は事情確認のための補助情報とする。</li>
+<li><b>相互評価・先生への報告：</b>貢献度だけでなく、具体的なコメント・根拠を記録する。報告は相互評価とは分けて扱う。</li>
+<li><b>先生の画面：</b>担当クラスごとに、参加状況・活動ログ・提出ファイル・相互評価・報告を確認できる構成とする。</li>
+</ul>
+<div class="section-note"><b>試作版と実運用の違い：</b>現在のHTML試作版は1台のPC内で動作するUIデモです。別々のPC間でルーム参加・ファイル・録音・活動履歴を共有し、先生が確認するには、サーバー、認証、データベース、アクセス権限の実装が必要です。また、録音前の同意確認、録音データの保存期間・削除方法も決める必要があります。</div>
+<p class="note">※ 学生側の学年選択・科目リスト・クラス選択、および先生側の担当クラス一覧は、D班のdraw.io案に基づいて整理しています。ミーティング、活動ログ、相互評価、先生への報告、グループ設定はD班のHTML試作版の機能を反映しています。</p>
+</div>
+</main></body></html>
